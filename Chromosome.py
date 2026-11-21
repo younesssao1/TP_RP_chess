@@ -10,9 +10,10 @@ class Chromosome:
 
     def crossover(self, partner):
         point = random.randint(1, len(self.genes) - 1)
-        child_genes = self.genes[:point] + partner.genes[point:]
-        
-        return Chromosome(child_genes)
+
+        child1 = Chromosome(self.genes[:point] + partner.genes[point:])
+        child2 = Chromosome(partner.genes[:point] + self.genes[point:])
+        return child1, child2
 
     def mutation(self, mutation_rate=0.01):
         for i in range(len(self.genes)):
